@@ -1,0 +1,11 @@
+# Core dependencies
+jinja2>=3.0.0
+
+# Optional - for PDF generation
+# weasyprint>=53.0
+
+# Note: weasyprint requires system dependencies:
+# Debian/Ubuntu: sudo apt install libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf2.0-0
+# macOS: brew install pango
+# 
+# Then install with: pip install weasyprint

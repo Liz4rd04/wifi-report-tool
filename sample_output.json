@@ -1,0 +1,91 @@
+{
+  "client": "Example Healthcare Clinic",
+  "assessor": "Medcurity",
+  "generated": "2024-12-30T23:30:00.000000",
+  "stats": {
+    "total_networks": 25,
+    "unique_ssids": 20,
+    "hidden_networks": 3,
+    "total_findings": 12,
+    "findings_by_severity": {
+      "CRITICAL": 2,
+      "HIGH": 1,
+      "MEDIUM": 5,
+      "LOW": 4
+    },
+    "encryption_breakdown": {
+      "WPA2": 15,
+      "WPA3": 3,
+      "Open": 2,
+      "WPA": 2,
+      "Unknown": 3
+    },
+    "auth_breakdown": {
+      "Enterprise (802.1X)": 8,
+      "Personal (PSK)": 10,
+      "None": 2,
+      "Unknown": 5
+    }
+  },
+  "findings": [
+    {
+      "type": "open_network",
+      "severity": "CRITICAL",
+      "ssid": "Guest_WiFi",
+      "bssid": "AA:BB:CC:DD:EE:01",
+      "title": "Open Wireless Network Detected",
+      "description": "Network 'Guest_WiFi' has no encryption. Any data transmitted is visible to attackers.",
+      "recommendation": "Implement WPA3-Enterprise or WPA2-Enterprise encryption immediately.",
+      "hipaa": {
+        "regulation": "45 CFR §164.312(e)(1)",
+        "requirement": "Transmission Security",
+        "description": "Implement technical security measures to guard against unauthorized access to ePHI transmitted over electronic communications networks.",
+        "risk": "CRITICAL"
+      }
+    },
+    {
+      "type": "wpa_personal",
+      "severity": "HIGH",
+      "ssid": "Clinic-Staff",
+      "bssid": "AA:BB:CC:DD:EE:02",
+      "title": "Pre-Shared Key Authentication",
+      "description": "Clinical network 'Clinic-Staff' uses pre-shared key authentication. PSK does not provide individual user accountability.",
+      "recommendation": "Implement 802.1X/RADIUS authentication for individual user accountability.",
+      "hipaa": {
+        "regulation": "45 CFR §164.312(d)",
+        "requirement": "Person or Entity Authentication",
+        "description": "Implement procedures to verify that a person or entity seeking access to ePHI is the one claimed.",
+        "risk": "HIGH"
+      }
+    }
+  ],
+  "networks": [
+    {
+      "bssid": "AA:BB:CC:DD:EE:01",
+      "ssid": "Guest_WiFi",
+      "channel": "6",
+      "signal": -65,
+      "wpa_version": "Open",
+      "auth": "None",
+      "manufacturer": "Cisco"
+    },
+    {
+      "bssid": "AA:BB:CC:DD:EE:02",
+      "ssid": "Clinic-Staff",
+      "channel": "36",
+      "signal": -55,
+      "wpa_version": "WPA2",
+      "auth": "Personal (PSK)",
+      "manufacturer": "Aruba"
+    },
+    {
+      "bssid": "AA:BB:CC:DD:EE:03",
+      "ssid": "Clinic-Secure",
+      "channel": "149",
+      "signal": -50,
+      "wpa_version": "WPA3",
+      "auth": "Enterprise (802.1X)",
+      "manufacturer": "Aruba"
+    }
+  ]
+}
